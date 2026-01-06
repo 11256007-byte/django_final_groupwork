@@ -1,0 +1,31 @@
+<h1>學生主頁</h1>
+<p>學期平均：{{ avg }}</p>
+<p><a href="/logout/">登出</a></p>
+
+<hr>
+<h2>📚 所有課程</h2>
+<ul>
+ {% for c in courses %}
+  <li>
+   {{ c.name }} ({{ c.code }})
+   {% if c.pk in enrolled_course_ids %}
+    — 已加選 <a href="/drop/{{ c.pk }}">退選</a>
+   {% else %}
+    — <a href="/enroll/{{ c.pk }}">加選</a>
+   {% endif %}
+   — <a href="/course/{{ c.pk }}/">查看課程</a>
+  </li>
+ {% empty %}
+  <li>目前沒有課程</li>
+ {% endfor %}
+</ul>
+
+<hr>
+<h2>📝 我的課程與成績</h2>
+<ul>
+ {% for e in enrollments %}
+  <li>{{ e.course.name }} — 期中：{{ e.mid_score }}，期末：{{ e.final_score }}</li>
+ {% empty %}
+  <li>尚未選課</li>
+ {% endfor %}
+</ul></a>

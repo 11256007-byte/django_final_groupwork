@@ -1,0 +1,7 @@
+<h2>為 {{ e.student.username }} 設定分數 ({{ e.course.name }})</h2>
+<form method="post">{% csrf_token %}
+ <label>期中: <input name="mid" value="{{ e.mid_score }}"></label>
+ <label>期末: <input name="final" value="{{ e.final_score }}"></label>
+ <button type="submit">儲存</button>
+</form>
+<p><a href="/dashboard/">回教師首頁</a></p>

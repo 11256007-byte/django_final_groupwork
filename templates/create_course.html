@@ -1,0 +1,7 @@
+<h2>新增課程</h2>
+<form method="post">{% csrf_token %}
+ <label>課程名稱: <input name="name" required></label><br>
+ <label>課程代碼: <input name="code" required></label><br>
+ <button type="submit">新增</button>
+</form>
+<p><a href="/dashboard/">回教師首頁</a></p>

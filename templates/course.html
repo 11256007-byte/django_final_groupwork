@@ -1,0 +1,35 @@
+<h1>課程：{{ course.name }}</h1>
+<p>代碼：{{ course.code }}</p>
+<a href="/dashboard/">返回教師首頁</a>
+
+<hr>
+<h2>修課學生名單</h2>
+<ul>
+ {% for e in enrollments %}
+  <li>
+   {{ e.student.username }} — 期中：{{ e.mid_score }}，期末：{{ e.final_score }}
+   {% if course.teacher == request.user %}
+    <form method="post" action="/score/{{ e.pk }}/" style="display:inline">{% csrf_token %}
+     <input name="mid" size="3" value="{{ e.mid_score }}"> / <input name="final" size="3" value="{{ e.final_score }}">
+     <button type="submit">儲存</button>
+     <a href="/score/{{ e.pk }}/">詳細編輯</a>
+    </form>
+   {% endif %}
+  </li>
+ {% empty %}
+  <li>目前沒有學生修課</li>
+ {% endfor %}
+</ul> <a href="/dashboard/">返回</a>
+
+<h3>學生名單</h3>
+<ul>
+{% for e in enrollments %}
+  <li>{{e.student.username}} - 期中:{{e.mid_score}} 期末:{{e.final_score}}
+    {% if request.user == course.teacher %}
+      <a href="/score/{{e.pk}}/">輸入/修改分數</a>
+    {% endif %}
+  </li>
+{% empty %}
+  <li>尚無學生</li>
+{% endfor %}
+</ul>

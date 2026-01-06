@@ -1,0 +1,39 @@
+<h1>教師主頁</h1>
+<a href="/logout/">登出</a>
+
+<hr>
+<h2>✅ **新增課程**</h2>
+<form method="post" action="/course/add/">{% csrf_token %}
+ <input name="name" placeholder="課程名稱">
+ <input name="code" placeholder="課程代碼">
+ <button type="submit">新增課程</button>
+</form>
+
+<hr>
+<h2>📚 **我的課程**</h2>
+<ul>
+ {% for c in courses %}
+  <li>
+   {{ c.name }} ({{ c.code }}) — <a href="/course/{{ c.pk }}/">查看修課學生名單</a>
+  </li>
+ {% empty %}
+  <li>目前沒有課程</li>
+ {% endfor %}
+</ul>
+
+<h2>我的課程</h2>
+<p><a href="/course/create/">新增課程</a></p>
+<ul>
+{% for c in courses %}
+ <li>{{c.name}} ({{c.code}}) - <a href="/course/{{c.pk}}/">課程頁面</a>
+  <ul>
+  {% for e in c.enrollment_set.all %}
+    <li>{{e.student.username}} - 期中: {{e.mid_score}} 期末: {{e.final_score}} 
+    <a href="/score/{{e.pk}}/">輸入/修改分數</a></li>
+  {% empty %}
+    <li>尚無學生</li>
+  {% endfor %}
+  </ul>
+ </li>
+{% endfor %}
+</ul></a>
